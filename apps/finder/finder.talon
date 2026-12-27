@@ -26,7 +26,7 @@ gallery view: key(cmd-4)
 
 trash it: key(cmd-backspace)
 
-# TODO: PR
+hidden [files] toggle: key(cmd-shift-.)
 hidden switch: key(cmd-shift-.)
 
 hide [finder]: key(cmd-h)
