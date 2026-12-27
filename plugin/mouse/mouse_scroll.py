@@ -396,7 +396,13 @@ def get_window_containing(x: float, y: float):
         return ui.active_window()
 
     for window in ui.windows():
-        if window.rect.contains(x, y):
+        try:
+            rect = window.rect
+        except AttributeError:
+            # macOS raises "Could not get window rect" for some windows
+            # (e.g. one that is closing); skip it instead of failing every tick
+            continue
+        if rect.contains(x, y):
             return window
 
     return None
